@@ -1,2 +1,1 @@
-# java-webapp-devTraning
-java-webapp-devTraning
+This is to Build Java Maven Web Application using Jenkins Pipelines
