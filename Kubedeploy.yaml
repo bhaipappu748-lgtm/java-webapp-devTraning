@@ -1,0 +1,37 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: pappu-eta-deploy
+  labels:
+    app: Pappu-eta-deploy-lbl
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: Pappu-eta-app
+  template:
+    metadata:
+      labels:
+        app: Pappu-eta-app
+    spec:
+      containers:
+      - name: Pappu-eta-container
+        image: jaipappu/pljavawebappimg
+        ports:
+        - containerPort: 8080
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: pappu-eta-np-service
+  labels:
+    app: pappu-eta-app
+spec:
+  selector:
+    app: pappu-eta-deploy-lbl
+
+  type: NodePort
+  ports:
+  - nodePort: 31028
+    port: 8080
+    targetPort: 8080
